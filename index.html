@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Omnyzo — Creative Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   OMNYZO CREATIVE ENGINE — DESIGN TOKENS
+═══════════════════════════════════════════════════ */
+:root {
+  --bg:        #06060D;
+  --bg2:       #0C0C18;
+  --surface:   rgba(255,255,255,0.038);
+  --surface2:  rgba(255,255,255,0.065);
+  --surface3:  rgba(255,255,255,0.1);
+  --border:    rgba(255,255,255,0.075);
+  --border2:   rgba(255,255,255,0.14);
+  --text:      #F0EDE8;
+  --text2:     rgba(240,237,232,0.55);
+  --text3:     rgba(240,237,232,0.28);
+  --gold:      #C8A84B;
+  --gold-soft: rgba(200,168,75,0.14);
+  --gold-glow: rgba(200,168,75,0.25);
+  --violet:    #7B61FF;
+  --violet-soft: rgba(123,97,255,0.13);
+  --green:     #2ECC71;
+  --green-soft: rgba(46,204,113,0.12);
+  --orange:    #FF8C42;
+  --orange-soft: rgba(255,140,66,0.12);
+  --red:       #FF4757;
+  --red-soft:  rgba(255,71,87,0.12);
+  --blue:      #3D8EF0;
+  --blue-soft: rgba(61,142,240,0.12);
+  --sidebar-w: 255px;
+  --topbar-h:  60px;
+  --r:  12px;
+  --r2: 8px;
+  --r3: 18px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; font-size: 15px; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100dvh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Grain texture */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.7;
+}
+
+/* Ambient */
+body::after {
+  content: '';
+  position: fixed;
+  top: -300px; left: 50%;
+  transform: translateX(-50%);
+  width: 900px; height: 600px;
+  background: radial-gradient(ellipse, rgba(200,168,75,0.05) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ═══ SIDEBAR ═══ */
+.sidebar {
+  width: var(--sidebar-w);
+  height: 100dvh;
+  background: rgba(8,8,18,0.95);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 200;
+  transition: transform 0.3s var(--ease);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 22px 18px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold), #A07C2E);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  color: #06060D;
+  box-shadow: 0 0 24px var(--gold-glow);
+  flex-shrink: 0;
+}
+
+.logo-text-wrap { flex: 1; }
+.logo-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: -0.3px;
+}
+.logo-tagline { font-size: 10.5px; color: var(--text3); font-weight: 300; letter-spacing: 0.3px; }
+
+.sidebar-nav { flex: 1; padding: 12px 10px; overflow-y: auto; }
+
+.nav-group-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 12px 8px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--r2);
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--text2);
+  transition: all 0.15s var(--ease);
+  user-select: none;
+  position: relative;
+  margin-bottom: 1px;
+}
+
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+
+.nav-item.active {
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 3px; height: 20px;
+  background: var(--gold);
+  border-radius: 0 3px 3px 0;
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+
+.nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+
+.nav-badge {
+  margin-left: auto;
+  min-width: 20px; height: 18px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--gold-soft);
+  color: var(--gold);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 5px;
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border);
+  padding: 12px 10px;
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--r2);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.user-pill:hover { background: var(--surface2); }
+
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--violet));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+
+.user-info .user-name { font-size: 13px; font-weight: 600; }
+.user-info .user-role { font-size: 11px; color: var(--text3); }
+
+/* Overlay for mobile */
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 199;
+  backdrop-filter: blur(2px);
+}
+
+/* ═══ MAIN ═══ */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* ─── Topbar ─── */
+.topbar {
+  height: var(--topbar-h);
+  border-bottom: 1px solid var(--border);
+  background: rgba(6,6,13,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 12px;
+  flex-shrink: 0;
+  z-index: 100;
+  position: relative;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.hamburger:hover { background: var(--surface2); }
+.hamburger span { display: block; width: 20px; height: 1.5px; background: var(--text); border-radius: 2px; }
+
+.topbar-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--r2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.icon-btn:hover { background: var(--surface2); border-color: var(--border2); }
+
+.notif-dot {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 7px; height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 1.5px solid var(--bg);
+  box-shadow: 0 0 6px var(--gold-glow);
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 17px;
+  border-radius: var(--r2);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.15s var(--ease);
+  white-space: nowrap;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #A8832A);
+  color: #06060D;
+  box-shadow: 0 0 24px rgba(200,168,75,0.3);
+}
+
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 32px rgba(200,168,75,0.45);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--text2);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+
+.btn-violet {
+  background: var(--violet);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(123,97,255,0.3);
+}
+
+.btn-violet:hover { transform: translateY(-1px); box-shadow: 0 4px 28px rgba(123,97,255,0.45); }
+
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-icon { padding: 8px; }
+
+/* ─── Page content ─── */
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 20px;
+  position: relative;
+}
+
+/* ═══ VIEWS ═══ */
+.view { display: none; }
+.view.active {
+  display: block;
+  animation: fadeUp 0.28s var(--ease) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Section header ─── */
+.section-hd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.section-sub { font-size: 13px; color: var(--text2); margin-top: 4px; font-weight: 300; }
+
+.section-hd-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* ═══ DASHBOARD ═══ */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.18s var(--ease);
+}
+
+.stat-card:hover { background: var(--surface2); transform: translateY(-2px); }
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+}
+
+.stat-icon {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.stat-lbl { font-size: 12px; color: var(--text2); font-weight: 400; }
+
+.stat-trend {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+/* ─── Two col layout ─── */
+.dash-grid { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+
+/* ─── Card ─── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+/* ─── Recent requests list ─── */
+.req-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+  cursor: pointer;
+}
+
+.req-row:last-child { border-bottom: none; }
+.req-row:hover { background: var(--surface2); }
+
+.req-thumb {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.req-info { flex: 1; min-width: 0; }
+.req-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.req-meta { font-size: 11.5px; color: var(--text3); margin-top: 1px; }
+
+/* Status pills */
+.pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+.pill-new     { background: var(--violet-soft); color: var(--violet); }
+.pill-review  { background: var(--gold-soft); color: var(--gold); }
+.pill-prod    { background: var(--blue-soft); color: var(--blue); }
+.pill-client  { background: var(--orange-soft); color: var(--orange); }
+.pill-done    { background: var(--green-soft); color: var(--green); }
+.pill-urgent  { background: var(--red-soft); color: var(--red); }
+
+/* ─── Activity ─── */
+.act-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.act-item:last-child { border-bottom: none; }
+.act-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.act-text { font-size: 12.5px; color: var(--text2); line-height: 1.5; }
+.act-time { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+/* ═══ KANBAN BOARD ═══ */
+.board-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 8px 12px;
+  flex: 1;
+  max-width: 280px;
+  transition: all 0.15s;
+}
+
+.search-wrap:focus-within { border-color: var(--gold); background: rgba(200,168,75,0.04); }
+
+.search-wrap input {
+  border: none; outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  width: 100%;
+}
+
+.search-wrap input::placeholder { color: var(--text3); }
+
+/* Board itself */
+.kanban-wrap {
+  overflow-x: auto;
+  padding-bottom: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kanban-board {
+  display: flex;
+  gap: 12px;
+  min-width: max-content;
+  align-items: flex-start;
+}
+
+.kanban-col {
+  width: 270px;
+  flex-shrink: 0;
+}
+
+.col-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 10px;
+}
+
+.col-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.col-name { font-size: 12px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
+.col-count {
+  margin-left: auto;
+  font-size: 11px; font-weight: 700;
+  min-width: 20px; height: 18px;
+  background: var(--surface2);
+  color: var(--text2);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 5px;
+}
+.col-add {
+  background: none; border: none; cursor: pointer;
+  color: var(--text3); font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px;
+  border-radius: 5px;
+  transition: all 0.12s;
+}
+.col-add:hover { background: var(--surface2); color: var(--text); }
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 80px;
+  padding: 4px;
+  border-radius: var(--r);
+  transition: background 0.15s;
+}
+
+.cards-list.drag-over {
+  background: rgba(200,168,75,0.06);
+  outline: 1.5px dashed var(--gold);
+}
+
+/* Kanban card */
+.k-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 13px;
+  cursor: grab;
+  transition: all 0.15s var(--ease);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.k-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2.5px;
+  border-radius: var(--r) var(--r) 0 0;
+}
+
+.k-card:hover {
+  background: var(--surface2);
+  border-color: var(--border2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+}
+
+.k-card.dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+
+.k-card-ghost {
+  position: fixed;
+  z-index: 9000;
+  pointer-events: none;
+  transform: rotate(2deg) scale(1.03);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(200,168,75,0.2);
+  opacity: 0.95;
+  border-radius: var(--r);
+  transition: none;
+}
+
+.kc-type { font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 7px; display: flex; align-items: center; gap: 5px; }
+.kc-title { font-size: 13.5px; font-weight: 600; line-height: 1.4; margin-bottom: 7px; }
+.kc-client { font-size: 11.5px; color: var(--text2); margin-bottom: 9px; }
+.kc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.kc-tag { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 5px; }
+
+.kc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+}
+
+.kc-deadline { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 4px; }
+.kc-deadline.urgent { color: var(--red); }
+
+.kc-assignee {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: #fff;
+  font-family: 'Syne', sans-serif;
+}
+
+/* Priority dot */
+.priority-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+}
+
+/* ═══ MODAL ═══ */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 1000;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-backdrop.open {
+  display: flex;
+  animation: fadeIn 0.2s var(--ease);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r3) var(--r3) 0 0;
+  width: 100%;
+  max-width: 640px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  animation: slideUp 0.3s var(--ease);
+  border-bottom: none;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-handle {
+  width: 36px; height: 4px;
+  background: var(--border2);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+  background: var(--bg2);
+  z-index: 10;
+}
+
+.modal-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modal-close {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  background: var(--surface2);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2);
+  font-size: 18px;
+  transition: all 0.12s;
+}
+.modal-close:hover { background: var(--surface3); color: var(--text); }
+
+.modal-body { padding: 20px; }
+
+/* Step indicator */
+.step-indicator {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.step-dot {
+  height: 3px;
+  flex: 1;
+  background: var(--border2);
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+
+.step-dot.active { background: var(--gold); }
+.step-dot.done   { background: var(--green); }
+
+.step-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  letter-spacing: 0.3px;
+  margin-bottom: 14px;
+}
+
+.step-label span { color: var(--gold); }
+
+/* ─── Form elements ─── */
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--text2); letter-spacing: 0.2px; }
+.form-label em { color: var(--gold); font-style: normal; }
+
+.form-input, .form-select, .form-textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 10px 13px;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  outline: none;
+  transition: all 0.15s;
+  width: 100%;
+  -webkit-appearance: none;
+}
+
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text3); }
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--gold);
+  background: rgba(200,168,75,0.04);
+  box-shadow: 0 0 0 3px rgba(200,168,75,0.1);
+}
+
+.form-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(240,237,232,0.35)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px;
+}
+
+.form-select option { background: #0c0c18; }
+.form-textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Type chips */
+.type-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.type-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text2);
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.type-chip:hover { border-color: var(--border2); background: var(--surface2); color: var(--text); }
+.type-chip.selected { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 600; }
+
+/* Priority chips */
+.prio-chips { display: flex; gap: 8px; }
+
+.prio-chip {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  cursor: pointer;
+  font-size: 12px; font-weight: 600;
+  color: var(--text2);
+  transition: all 0.15s;
+}
+
+.prio-chip:hover { background: var(--surface2); }
+.prio-chip.low.selected    { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+.prio-chip.medium.selected { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+.prio-chip.high.selected   { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+/* Step nav */
+.step-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+/* Objective checkboxes */
+.obj-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.obj-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  cursor: pointer;
+  font-size: 12px; font-weight: 500;
+  color: var(--text2);
+  transition: all 0.15s;
+}
+
+.obj-chip.selected { border-color: var(--violet); background: var(--violet-soft); color: var(--violet); }
+.obj-chip:hover { background: var(--surface2); }
+
+/* ═══ TEAM LEAVE ═══ */
+.leave-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.leave-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  transition: all 0.15s;
+}
+
+.leave-card:hover { background: var(--surface2); }
+
+.leave-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  color: #fff; flex-shrink: 0;
+}
+
+.leave-info { flex: 1; min-width: 0; }
+.leave-name { font-size: 13.5px; font-weight: 600; }
+.leave-dates { font-size: 11.5px; color: var(--text2); margin-top: 2px; }
+.leave-type { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; margin-top: 4px; display: inline-block; }
+
+/* ═══ ARCHIVE ═══ */
+.archive-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.archive-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text3);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.archive-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text2);
+}
+
+.archive-table tr:last-child td { border-bottom: none; }
+.archive-table tr:hover td { background: var(--surface2); }
+
+/* ═══ PLAYBOOK ═══ */
+.pb-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  overflow: hidden;
+}
+
+.pb-hero {
+  background: linear-gradient(135deg, rgba(200,168,75,0.12), rgba(123,97,255,0.08));
+  border-bottom: 1px solid var(--border);
+  padding: 28px 28px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pb-hero::after {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(200,168,75,0.12), transparent 65%);
+  pointer-events: none;
+}
+
+.pb-ai-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.pb-ai-label::before { content: '✦'; }
+
+.pb-project-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  margin-bottom: 8px;
+}
+
+.pb-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--text2); }
+
+.pb-body { padding: 24px 28px; }
+
+.pb-section { margin-bottom: 28px; }
+
+.pb-section-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.pb-section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.pb-text { font-size: 13.5px; color: var(--text2); line-height: 1.75; }
+
+.pb-pillars { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 10px; }
+
+.pb-pillar {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 14px;
+}
+
+.pb-pillar-icon { font-size: 20px; margin-bottom: 7px; display: block; }
+.pb-pillar-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.pb-pillar-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+.pb-timeline { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+
+.pb-phase {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+}
+
+.pb-phase-label {
+  font-size: 11px; font-weight: 700; color: var(--gold);
+  background: var(--gold-soft);
+  padding: 3px 9px; border-radius: 6px;
+  white-space: nowrap; height: fit-content;
+  margin-top: 1px;
+}
+
+.pb-phase-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.pb-phase-desc { font-size: 12.5px; color: var(--text2); line-height: 1.5; }
+
+.pb-deliverables { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.pb-del {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.pb-del::before { content: '✓'; color: var(--green); font-size: 11px; font-weight: 700; }
+
+/* AI loading */
+.ai-load {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 14px;
+  text-align: center;
+}
+
+.ai-load.show { display: flex; }
+
+.ai-spinner {
+  width: 52px; height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--gold), var(--violet));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  animation: breathe 1.8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,100% { box-shadow: 0 0 20px var(--gold-glow); transform: scale(1); }
+  50%      { box-shadow: 0 0 48px rgba(123,97,255,0.5); transform: scale(1.06); }
+}
+
+.ai-load-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+.ai-load-sub { font-size: 13px; color: var(--text3); }
+.ai-progress { width: 220px; height: 3px; background: var(--surface3); border-radius: 3px; overflow: hidden; }
+.ai-progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold), var(--violet)); animation: progress 2.5s ease-in-out infinite; }
+@keyframes progress { 0%{width:0} 60%{width:75%} 100%{width:96%} }
+
+/* ─── Toast ─── */
+.toast-wrap {
+  position: fixed;
+  bottom: 24px; right: 20px;
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  animation: toastIn 0.3s var(--ease);
+  pointer-events: all;
+  max-width: 300px;
+}
+
+@keyframes toastIn { from { transform: translateY(20px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.open { display: block; }
+
+  .hamburger { display: flex; }
+
+  .page-content { padding: 16px 14px; }
+
+  .stats-row { grid-template-columns: 1fr 1fr; }
+
+  .dash-grid { grid-template-columns: 1fr; }
+
+  .leave-grid { grid-template-columns: 1fr; }
+
+  .form-row { grid-template-columns: 1fr; }
+
+  .pb-pillars { grid-template-columns: 1fr; }
+
+  .section-hd { align-items: flex-start; }
+
+  .topbar { padding: 0 14px; }
+
+  .kanban-board { padding-bottom: 0; }
+  .kanban-col { width: 240px; }
+
+  .modal { border-radius: var(--r3) var(--r3) 0 0; max-height: 90dvh; }
+
+  .toast-wrap { bottom: 80px; right: 14px; }
+}
+
+@media (max-width: 480px) {
+  .stats-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-val { font-size: 24px; }
+  .section-title { font-size: 18px; }
+  .prio-chips { flex-wrap: wrap; }
+  .type-chips { gap: 5px; }
+}
+
+/* ─── Misc ─── */
+.divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+  gap: 10px;
+  color: var(--text3);
+}
+
+.empty-icon {
+  width: 56px; height: 56px;
+  border-radius: 15px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.empty-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; color: var(--text2); }
+.empty-sub { font-size: 12.5px; max-width: 240px; line-height: 1.6; }
+
+/* Region badge */
+.region-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface2);
+  color: var(--text2);
+}
+
+/* Job ID tag */
+.job-id {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text3);
+  letter-spacing: 0.5px;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">O</div>
+    <div class="logo-text-wrap">
+      <div class="logo-name">Omnyzo</div>
+      <div class="logo-tagline">Creative Engine</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group-label">Workspace</div>
+    <div class="nav-item active" onclick="navigate('dashboard')">
+      <span class="nav-icon">◈</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="navigate('board')">
+      <span class="nav-icon">⊞</span> Request Board
+      <span class="nav-badge" id="badge-board">0</span>
+    </div>
+    <div class="nav-item" onclick="openNewRequest()">
+      <span class="nav-icon">✦</span> New Request
+    </div>
+
+    <div class="nav-group-label" style="margin-top:8px;">Creative</div>
+    <div class="nav-item" onclick="navigate('playbooks')">
+      <span class="nav-icon">◉</span> Playbooks
+    </div>
+    <div class="nav-item" onclick="navigate('archive')">
+      <span class="nav-icon">▣</span> Archive
+    </div>
+    <div class="nav-item" onclick="navigate('leave')">
+      <span class="nav-icon">🌿</span> Team Leave
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="avatar">A</div>
+      <div class="user-info">
+        <div class="user-name">Admin</div>
+        <div class="user-role">Omnyzo Agency</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="hamburger" id="hamburger" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="topbar-title" id="topbar-title">Dashboard</div>
+    <div class="topbar-right">
+      <div class="icon-btn" title="Notifications">🔔<div class="notif-dot"></div></div>
+      <button class="btn btn-gold" onclick="openNewRequest()"><span>+</span> New Request</button>
+    </div>
+  </div>
+
+  <!-- Page content -->
+  <div class="page-content">
+
+    <!-- ╔═══════════════════════════════╗
+         ║        DASHBOARD              ║
+         ╚═══════════════════════════════╝ -->
+    <div class="view active" id="view-dashboard">
+      <div class="section-hd">
+        <div>
+          <div class="section-title" id="greeting-text">Good day.</div>
+          <div class="section-sub">Here's what's happening at Omnyzo today.</div>
+        </div>
+        <div class="section-hd-actions">
+          <button class="btn btn-ghost btn-sm" onclick="navigate('board')">View Board →</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--gold-soft);color:var(--gold);">✦</div>
+          <div class="stat-val" id="stat-total">0</div>
+          <div class="stat-lbl">Total Active</div>
+          <div class="stat-trend" style="background:var(--gold-soft);color:var(--gold);">↑ All requests</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--red-soft);color:var(--red);">⚡</div>
+          <div class="stat-val" id="stat-urgent">0</div>
+          <div class="stat-lbl">Urgent / Due Soon</div>
+          <div class="stat-trend" style="background:var(--red-soft);color:var(--red);">Next 3 days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--blue-soft);color:var(--blue);">◎</div>
+          <div class="stat-val" id="stat-prod">0</div>
+          <div class="stat-lbl">In Production</div>
+          <div class="stat-trend" style="background:var(--blue-soft);color:var(--blue);">Active work</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--green-soft);color:var(--green);">✓</div>
+          <div class="stat-val" id="stat-done">0</div>
+          <div class="stat-lbl">Completed</div>
+          <div class="stat-trend" style="background:var(--green-soft);color:var(--green);">Delivered</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Latest Requests</div>
+            <button class="btn btn-ghost btn-sm" onclick="navigate('board')">Board →</button>
+          </div>
+          <div id="dash-latest">
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <div class="empty-title">No requests yet</div>
+              <div class="empty-sub">Create your first creative request to get started.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Activity</div></div>
+            <div id="dash-activity">
+              <div class="act-item">
+                <div class="act-dot" style="background:var(--gold);"></div>
+                <div>
+                  <div class="act-text">Omnyzo Creative Engine is ready.</div>
+                  <div class="act-time">Just now</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick action -->
+          <div style="background:linear-gradient(135deg,rgba(200,168,75,0.13),rgba(123,97,255,0.08));border:1px solid rgba(200,168,75,0.2);border-radius:var(--r);padding:20px;position:relative;overflow:hidden;">
+            <div style="position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(200,168,75,0.1),transparent 65%);pointer-events:none;"></div>
+            <div style="font-size:28px;margin-bottom:8px;">✦</div>
+            <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:5px;">AI Playbook</div>
+            <div style="font-size:12.5px;color:var(--text2);line-height:1.5;margin-bottom:14px;">Submit a brief and let AI craft your full creative strategy.</div>
+            <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="openNewRequest()">Start a Request →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔═══════════════════════════════╗
+         ║        BOARD (KANBAN)         ║
+         ╚═══════════════════════════════╝ -->
+    <div class="view" id="view-board">
+      <div class="section-hd">
+        <div>
+          <div class="section-title">Request Board</div>
+          <div class="section-sub">Drag cards between columns to update status.</div>
+        </div>
+        <div class="section-hd-actions">
+          <div class="search-wrap">
+            <span style="color:var(--text3);font-size:15px;">⌕</span>
+            <input type="text" id="board-search" placeholder="Search requests…" oninput="filterBoard()">
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="filterByRegion('all')" id="filter-all" style="border-color:var(--gold);color:var(--gold);">All</button>
+          <button class="btn btn-ghost btn-sm" onclick="filterByRegion('MY')" id="filter-MY">🇲🇾 MY</button>
+          <button class="btn btn-ghost btn-sm" onclick="filterByRegion('ID')" id="filter-ID">🇮🇩 ID</button>
+          <button class="btn btn-ghost btn-sm" onclick="filterByRegion('Global')" id="filter-Global">🌐 Global</button>
+        </div>
+      </div>
+
+      <div class="kanban-wrap">
+        <div class="kanban-board" id="kanban-board">
+          <!-- Columns rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔═══════════════════════════════╗
+         ║        PLAYBOOKS              ║
+         ╚═══════════════════════════════╝ -->
+    <div class="view" id="view-playbooks">
+      <div class="section-hd">
+        <div>
+          <div class="section-title">AI Playbooks</div>
+          <div class="section-sub">Auto-generated creative strategies powered by Claude.</div>
+        </div>
+        <button class="btn btn-gold" onclick="openNewRequest()">✦ Generate Playbook</button>
+      </div>
+
+      <div id="playbooks-list">
+        <div class="empty-state" style="padding:60px 20px;">
+          <div class="empty-icon">◉</div>
+          <div class="empty-title">No playbooks yet</div>
+          <div class="empty-sub">Submit a creative request and generate your first AI playbook.</div>
+          <button class="btn btn-gold btn-sm" style="margin-top:12px;" onclick="openNewRequest()">Start Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔═══════════════════════════════╗
+         ║        ARCHIVE               ║
+         ╚═══════════════════════════════╝ -->
+    <div class="view" id="view-archive">
+      <div class="section-hd">
+        <div>
+          <div class="section-title">Done Tasks</div>
+          <div class="section-sub">Archive of completed creative requests.</div>
+        </div>
+        <button class="btn btn-ghost btn-sm">↓ Export CSV</button>
+      </div>
+
+      <div class="card" style="overflow:auto;">
+        <table class="archive-table" id="archive-table">
+          <thead>
+            <tr>
+              <th>Job ID</th>
+              <th>Client / Title</th>
+              <th>Type</th>
+              <th>Region</th>
+              <th>Assignee</th>
+              <th>Deadline</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="archive-body">
+            <tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text3);">No completed tasks yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ╔═══════════════════════════════╗
+         ║        TEAM LEAVE            ║
+         ╚═══════════════════════════════╝ -->
+    <div class="view" id="view-leave">
+      <div class="section-hd">
+        <div>
+          <div class="section-title">Team Leave</div>
+          <div class="section-sub">Manage availability and team capacity.</div>
+        </div>
+        <button class="btn btn-gold" onclick="openLeaveModal()">+ Set Leave</button>
+      </div>
+
+      <div id="leave-list">
+        <div class="empty-state">
+          <div class="empty-icon">🌿</div>
+          <div class="empty-title">No leaves recorded</div>
+          <div class="empty-sub">Team members can log their leave periods here.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /main -->
+
+<!-- ═══════════════════════════════════════════════════
+     NEW REQUEST MODAL (Multi-step)
+═══════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="request-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" id="modal-step-title">New Creative Request</div>
+      <button class="modal-close" onclick="closeModal('request-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="step-indicator">
+        <div class="step-dot active" id="sd-1"></div>
+        <div class="step-dot" id="sd-2"></div>
+        <div class="step-dot" id="sd-3"></div>
+        <div class="step-dot" id="sd-4"></div>
+      </div>
+      <div class="step-label" id="step-label-text"><span>Step 1</span> of 4 — Requester Info</div>
+
+      <!-- Step 1: Requester -->
+      <div id="step-1">
+        <div class="form-group">
+          <label class="form-label">Requester Name <em>*</em></label>
+          <input type="text" class="form-input" id="req-name" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Office / Region <em>*</em></label>
+          <select class="form-select" id="req-region">
+            <option value="">Select region…</option>
+            <option value="MY">🇲🇾 Malaysia</option>
+            <option value="ID">🇮🇩 Indonesia</option>
+            <option value="SG">🇸🇬 Singapore</option>
+            <option value="Global">🌐 Global</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Priority <em>*</em></label>
+          <div class="prio-chips">
+            <div class="prio-chip low" onclick="selectPrio('low',this)">🟢 Low</div>
+            <div class="prio-chip medium selected" onclick="selectPrio('medium',this)">🟡 Medium</div>
+            <div class="prio-chip high" onclick="selectPrio('high',this)">🔴 High</div>
+          </div>
+        </div>
+        <div class="step-nav">
+          <div></div>
+          <button class="btn btn-gold" onclick="nextStep(2)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Project Details -->
+      <div id="step-2" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">Client Name <em>*</em></label>
+          <input type="text" class="form-input" id="req-client" placeholder="e.g. Petronas, Grab, Nike">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Project Title <em>*</em></label>
+          <input type="text" class="form-input" id="req-title" placeholder="e.g. Raya 2025 Campaign">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Job Type (select all that apply)</label>
+          <div class="type-chips" id="type-chips">
+            <div class="type-chip selected" onclick="toggleType(this)" data-type="Poster/Graphic">🎨 Poster/Graphic</div>
+            <div class="type-chip" onclick="toggleType(this)" data-type="Video">🎬 Video</div>
+            <div class="type-chip" onclick="toggleType(this)" data-type="Copywriting">✍️ Copywriting</div>
+            <div class="type-chip" onclick="toggleType(this)" data-type="Presentation">📊 Presentation</div>
+            <div class="type-chip" onclick="toggleType(this)" data-type="Content Plan">📅 Content Plan</div>
+            <div class="type-chip" onclick="toggleType(this)" data-type="Motion">⚡ Motion</div>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn btn-ghost" onclick="nextStep(1)">← Back</button>
+          <button class="btn btn-gold" onclick="nextStep(3)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Brief & Timeline -->
+      <div id="step-3" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">Campaign Objective</label>
+          <div class="obj-chips" id="obj-chips">
+            <div class="obj-chip" onclick="this.classList.toggle('selected')" data-obj="Traffic">🚀 Traffic</div>
+            <div class="obj-chip" onclick="this.classList.toggle('selected')" data-obj="Awareness">📢 Awareness</div>
+            <div class="obj-chip" onclick="this.classList.toggle('selected')" data-obj="Sales">💰 Sales</div>
+            <div class="obj-chip" onclick="this.classList.toggle('selected')" data-obj="Engagement">❤️ Engagement</div>
+            <div class="obj-chip" onclick="this.classList.toggle('selected')" data-obj="Branding">✨ Branding</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Creative Brief</label>
+          <textarea class="form-textarea" id="req-brief" placeholder="Main message / hook:&#10;Target audience:&#10;Tone & vibe:&#10;Key visuals / references:" style="min-height:110px;"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Deadline <em>*</em></label>
+            <input type="date" class="form-input" id="req-deadline">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assign To</label>
+            <select class="form-select" id="req-assignee">
+              <option value="">— Unassigned —</option>
+              <option>Aaron</option>
+              <option>Abel</option>
+              <option>Alya</option>
+              <option>Simon</option>
+              <option>Steven</option>
+              <option>Faiz</option>
+              <option>Annisya</option>
+              <option>Miftah</option>
+              <option>Youke</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reference / Moodboard Link</label>
+          <input type="text" class="form-input" id="req-ref" placeholder="Google Slides or Drive link">
+        </div>
+        <div class="step-nav">
+          <button class="btn btn-ghost" onclick="nextStep(2)">← Back</button>
+          <button class="btn btn-gold" onclick="nextStep(4)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Submit + AI -->
+      <div id="step-4" style="display:none;">
+        <div style="background:linear-gradient(135deg,rgba(200,168,75,0.1),rgba(123,97,255,0.08));border:1px solid rgba(200,168,75,0.2);border-radius:var(--r);padding:18px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">✦ Summary</div>
+          <div id="summary-content" style="font-size:13px;color:var(--text2);line-height:1.7;"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Additional Remarks</label>
+          <textarea class="form-textarea" id="req-remarks" placeholder="Any restrictions, mandatory elements, or special notes…" style="min-height:60px;"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+          <button class="btn btn-violet" style="width:100%;justify-content:center;" onclick="submitRequest(true)">✦ Submit &amp; Generate AI Playbook</button>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="submitRequest(false)">Submit without Playbook</button>
+        </div>
+        <div class="step-nav">
+          <button class="btn btn-ghost" onclick="nextStep(3)">← Back</button>
+          <div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- LEAVE MODAL -->
+<div class="modal-backdrop" id="leave-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title">Set Team Leave</div>
+      <button class="modal-close" onclick="closeModal('leave-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Team Member <em>*</em></label>
+        <select class="form-select" id="leave-name">
+          <option value="">Select name…</option>
+          <option>Aaron</option><option>Abel</option><option>Alya</option>
+          <option>Simon</option><option>Steven</option><option>Faiz</option>
+          <option>Annisya</option><option>Miftah</option><option>Youke</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Leave Type <em>*</em></label>
+        <select class="form-select" id="leave-type">
+          <option>Annual Leave</option>
+          <option>Medical Leave (MC)</option>
+          <option>Emergency Leave</option>
+          <option>Unpaid Leave</option>
+          <option>Others</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Start Date</label>
+          <input type="date" class="form-input" id="leave-start">
+        </div>
+        <div class="form-group">
+          <label class="form-label">End Date</label>
+          <input type="date" class="form-input" id="leave-end">
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="btn btn-ghost" style="flex:1;justify-content:center;" onclick="closeModal('leave-modal')">Cancel</button>
+        <button class="btn btn-gold" style="flex:2;justify-content:center;" onclick="submitLeave()">Set Leave</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD DETAIL MODAL -->
+<div class="modal-backdrop" id="card-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" id="card-modal-title">Request Details</div>
+      <button class="modal-close" onclick="closeModal('card-modal')">×</button>
+    </div>
+    <div class="modal-body" id="card-modal-body"></div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════ -->
+<script>
+// ═══════════════════════════
+// DATA STORE
+// ═══════════════════════════
+const STORE_KEY = 'omnyzo_data_v2';
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { cards: [], leaves: [], playbooks: [], jobCounter: 100, activity: [] };
+}
+
+function saveData() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); } catch(e) {}
+}
+
+let DB = loadData();
+
+// ═══════════════════════════
+// NAVIGATION
+// ═══════════════════════════
+const PAGE_TITLES = {
+  dashboard: 'Dashboard',
+  board:     'Request Board',
+  playbooks: 'AI Playbooks',
+  archive:   'Done Tasks',
+  leave:     'Team Leave'
+};
+
+function navigate(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const el = document.getElementById('view-' + view);
+  if (el) el.classList.add('active');
+
+  document.getElementById('topbar-title').textContent = PAGE_TITLES[view] || view;
+
+  // Highlight nav
+  document.querySelectorAll('.nav-item').forEach(n => {
+    const txt = n.textContent.trim().toLowerCase();
+    if (
+      (view === 'dashboard' && txt.startsWith('dashboard')) ||
+      (view === 'board'     && txt.startsWith('request board')) ||
+      (view === 'playbooks' && txt.startsWith('playbook')) ||
+      (view === 'archive'   && txt.startsWith('archive')) ||
+      (view === 'leave'     && txt.startsWith('team leave'))
+    ) n.classList.add('active');
+  });
+
+  closeSidebar();
+
+  if (view === 'dashboard') renderDashboard();
+  if (view === 'board')     renderBoard();
+  if (view === 'archive')   renderArchive();
+  if (view === 'leave')     renderLeaves();
+  if (view === 'playbooks') renderPlaybooks();
+}
+
+// ═══════════════════════════
+// SIDEBAR (mobile)
+// ═══════════════════════════
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+// ═══════════════════════════
+// GREETING
+// ═══════════════════════════
+function setGreeting() {
+  const h = new Date().getHours();
+  const g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const el = document.getElementById('greeting-text');
+  if (el) el.textContent = g + '.';
+}
+
+// ═══════════════════════════
+// MODAL
+// ═══════════════════════════
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// Close on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(b => {
+  b.addEventListener('click', e => {
+    if (e.target === b) b.classList.remove('open');
+  });
+});
+
+// ═══════════════════════════
+// STEP FORM
+// ═══════════════════════════
+let currentStep = 1;
+let selectedPriority = 'medium';
+let selectedTypes = ['Poster/Graphic'];
+
+function openNewRequest() {
+  currentStep = 1;
+  selectedPriority = 'medium';
+  selectedTypes = ['Poster/Graphic'];
+  resetForm();
+  showStep(1);
+  openModal('request-modal');
+}
+
+function resetForm() {
+  ['req-name','req-client','req-title','req-brief','req-ref','req-remarks'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const region = document.getElementById('req-region');
+  if (region) region.value = '';
+  const assignee = document.getElementById('req-assignee');
+  if (assignee) assignee.value = '';
+  document.querySelectorAll('.prio-chip').forEach(c => {
+    c.className = 'prio-chip ' + c.classList[1];
+    if (c.classList.contains('medium')) c.classList.add('selected');
+  });
+  document.querySelectorAll('.type-chip').forEach(c => {
+    c.classList.remove('selected');
+    if (c.dataset.type === 'Poster/Graphic') c.classList.add('selected');
+  });
+  document.querySelectorAll('.obj-chip').forEach(c => c.classList.remove('selected'));
+  selectedTypes = ['Poster/Graphic'];
+}
+
+function showStep(n) {
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('step-' + i);
+    if (el) el.style.display = i === n ? 'block' : 'none';
+    const dot = document.getElementById('sd-' + i);
+    if (dot) {
+      dot.className = 'step-dot' + (i < n ? ' done' : i === n ? ' active' : '');
+    }
+  }
+
+  const labels = ['Requester Info', 'Project Details', 'Brief & Timeline', 'Review & Submit'];
+  const labelEl = document.getElementById('step-label-text');
+  if (labelEl) labelEl.innerHTML = `<span>Step ${n}</span> of 4 — ${labels[n-1]}`;
+
+  const titles = ['New Creative Request', 'Project Details', 'Creative Brief', 'Review & Submit'];
+  const titleEl = document.getElementById('modal-step-title');
+  if (titleEl) titleEl.textContent = titles[n-1];
+
+  if (n === 4) buildSummary();
+  currentStep = n;
+}
+
+function nextStep(n) {
+  if (n > currentStep) {
+    // Validate current
+    if (currentStep === 1) {
+      if (!document.getElementById('req-name').value.trim()) { toast('⚠️ Please enter your name.'); return; }
+      if (!document.getElementById('req-region').value) { toast('⚠️ Please select a region.'); return; }
+    }
+    if (currentStep === 2) {
+      if (!document.getElementById('req-client').value.trim()) { toast('⚠️ Please enter a client name.'); return; }
+      if (!document.getElementById('req-title').value.trim()) { toast('⚠️ Please enter a project title.'); return; }
+    }
+    if (currentStep === 3) {
+      if (!document.getElementById('req-deadline').value) { toast('⚠️ Please set a deadline.'); return; }
+    }
+  }
+  showStep(n);
+}
+
+function selectPrio(level, el) {
+  document.querySelectorAll('.prio-chip').forEach(c => {
+    c.className = 'prio-chip ' + c.classList[1];
+  });
+  el.classList.add('selected');
+  selectedPriority = level;
+}
+
+function toggleType(el) {
+  el.classList.toggle('selected');
+  selectedTypes = [...document.querySelectorAll('.type-chip.selected')].map(c => c.dataset.type);
+  if (selectedTypes.length === 0) {
+    el.classList.add('selected');
+    selectedTypes = [el.dataset.type];
+  }
+}
+
+function buildSummary() {
+  const objs = [...document.querySelectorAll('.obj-chip.selected')].map(c => c.dataset.obj);
+  const summary = document.getElementById('summary-content');
+  if (!summary) return;
+  summary.innerHTML = `
+    <div><strong>Requester:</strong> ${document.getElementById('req-name').value}</div>
+    <div><strong>Client:</strong> ${document.getElementById('req-client').value}</div>
+    <div><strong>Project:</strong> ${document.getElementById('req-title').value}</div>
+    <div><strong>Type:</strong> ${selectedTypes.join(', ')}</div>
+    <div><strong>Region:</strong> ${document.getElementById('req-region').value}</div>
+    <div><strong>Priority:</strong> ${selectedPriority}</div>
+    <div><strong>Deadline:</strong> ${document.getElementById('req-deadline').value || '—'}</div>
+    ${objs.length ? `<div><strong>Objectives:</strong> ${objs.join(', ')}</div>` : ''}
+  `;
+}
+
+// ═══════════════════════════
+// SUBMIT REQUEST
+// ═══════════════════════════
+async function submitRequest(withPlaybook) {
+  DB.jobCounter = (DB.jobCounter || 100) + 1;
+  const jobId = 'JB-' + DB.jobCounter;
+
+  const objs = [...document.querySelectorAll('.obj-chip.selected')].map(c => c.dataset.obj);
+
+  const card = {
+    id: Date.now(),
+    jobId,
+    requester: document.getElementById('req-name').value,
+    client:    document.getElementById('req-client').value,
+    title:     document.getElementById('req-title').value,
+    types:     selectedTypes,
+    region:    document.getElementById('req-region').value,
+    priority:  selectedPriority,
+    brief:     document.getElementById('req-brief').value,
+    objectives: objs,
+    deadline:  document.getElementById('req-deadline').value,
+    assignee:  document.getElementById('req-assignee').value,
+    ref:       document.getElementById('req-ref').value,
+    remarks:   document.getElementById('req-remarks').value,
+    column:    'new-brief',
+    createdAt: new Date().toISOString()
+  };
+
+  DB.cards.push(card);
+  addActivity(`${card.requester} submitted "${card.title}" for ${card.client}`);
+  saveData();
+
+  closeModal('request-modal');
+  toast('✦ Request submitted! Job ID: ' + jobId);
+  updateBadge();
+  renderDashboard();
+
+  if (withPlaybook) {
+    navigate('playbooks');
+    await generatePlaybook(card);
+  } else {
+    navigate('board');
+  }
+}
+
+// ═══════════════════════════
+// KANBAN BOARD
+// ═══════════════════════════
+const COLUMNS = [
+  { id: 'new-brief',      label: 'New Brief',       color: '#7B61FF', dot: '#7B61FF' },
+  { id: 'in-review',      label: 'Brief Review',     color: '#C8A84B', dot: '#C8A84B' },
+  { id: 'in-production',  label: 'In Production',    color: '#3D8EF0', dot: '#3D8EF0' },
+  { id: 'client-review',  label: 'Client Review',    color: '#FF8C42', dot: '#FF8C42' },
+  { id: 'done',           label: 'Done',             color: '#2ECC71', dot: '#2ECC71' }
+];
+
+const PILL_MAP = {
+  'new-brief':     'pill-new',
+  'in-review':     'pill-review',
+  'in-production': 'pill-prod',
+  'client-review': 'pill-client',
+  'done':          'pill-done'
+};
+
+const PILL_LABEL = {
+  'new-brief':     'New',
+  'in-review':     'Review',
+  'in-production': 'In Prod.',
+  'client-review': 'Client Review',
+  'done':          'Done'
+};
+
+let activeRegionFilter = 'all';
+let activeSearchFilter = '';
+
+function filterByRegion(r) {
+  activeRegionFilter = r;
+  document.querySelectorAll('[id^="filter-"]').forEach(b => {
+    b.style.borderColor = '';
+    b.style.color = '';
+  });
+  const btn = document.getElementById('filter-' + r);
+  if (btn) { btn.style.borderColor = 'var(--gold)'; btn.style.color = 'var(--gold)'; }
+  renderBoard();
+}
+
+function filterBoard() {
+  activeSearchFilter = (document.getElementById('board-search')?.value || '').toLowerCase();
+  renderBoard();
+}
+
+function getVisibleCards() {
+  return DB.cards.filter(c => c.column !== 'done-archive').filter(c => {
+    if (activeRegionFilter !== 'all' && c.region !== activeRegionFilter) return false;
+    if (activeSearchFilter) {
+      const text = (c.title + c.client + c.requester + c.jobId).toLowerCase();
+      if (!text.includes(activeSearchFilter)) return false;
+    }
+    return true;
+  });
+}
+
+function renderBoard() {
+  const board = document.getElementById('kanban-board');
+  if (!board) return;
+  board.innerHTML = '';
+
+  const visible = getVisibleCards();
+
+  COLUMNS.forEach(col => {
+    const colCards = visible.filter(c => c.column === col.id);
+
+    const colEl = document.createElement('div');
+    colEl.className = 'kanban-col';
+    colEl.innerHTML = `
+      <div class="col-header">
+        <div class="col-dot" style="background:${col.color};box-shadow:0 0 8px ${col.color}44;"></div>
+        <div class="col-name" style="color:${col.color};">${col.label}</div>
+        <span class="col-count">${colCards.length}</span>
+        <button class="col-add" onclick="openNewRequest()" title="Add card">+</button>
+      </div>
+      <div class="cards-list" data-col="${col.id}" id="col-${col.id}">
+        ${colCards.length === 0 ? `<div style="padding:16px;text-align:center;color:var(--text3);font-size:12px;border:1.5px dashed var(--border);border-radius:var(--r);">Drop here</div>` : ''}
+      </div>
+    `;
+
+    const list = colEl.querySelector('.cards-list');
+
+    colCards.forEach(card => {
+      const cardEl = createCardEl(card, col.color);
+      list.appendChild(cardEl);
+    });
+
+    board.appendChild(colEl);
+  });
+
+  initDragDrop();
+  updateBadge();
+}
+
+function getPriorityColor(p) {
+  return p === 'high' ? '#FF4757' : p === 'medium' ? '#C8A84B' : '#2ECC71';
+}
+
+function getAssigneeColor(name) {
+  const colors = ['#7B61FF','#C8A84B','#3D8EF0','#FF8C42','#2ECC71','#FF4757','#E91E8C'];
+  let hash = 0;
+  for (let c of (name||'?')) hash = ((hash << 5) - hash) + c.charCodeAt(0);
+  return colors[Math.abs(hash) % colors.length];
+}
+
+function isUrgent(deadline) {
+  if (!deadline) return false;
+  const days = (new Date(deadline) - new Date()) / 86400000;
+  return days <= 3 && days >= 0;
+}
+
+function isPast(deadline) {
+  if (!deadline) return false;
+  return new Date(deadline) < new Date() && deadline;
+}
+
+function formatDate(d) {
+  if (!d) return 'No deadline';
+  return new Date(d + 'T00:00').toLocaleDateString('en-MY', { day:'numeric', month:'short' });
+}
+
+function createCardEl(card, accentColor) {
+  const div = document.createElement('div');
+  div.className = 'k-card' + (card.priority === 'high' ? ' type-brand' : '');
+  div.dataset.id = card.id;
+  div.style.cssText = `--card-accent:${accentColor}`;
+  div.innerHTML = `
+    <div class="kc-type" style="color:${accentColor};">
+      <span class="priority-dot" style="background:${getPriorityColor(card.priority)};"></span>
+      ${card.types?.[0] || 'Creative'} · ${card.region || '—'}
+    </div>
+    <div class="kc-title">${card.title}</div>
+    <div class="kc-client">${card.client}${card.requester ? ` · by ${card.requester}` : ''}</div>
+    <div class="kc-tags">
+      <span class="kc-tag" style="background:${accentColor}18;color:${accentColor};">${card.jobId}</span>
+      ${card.types?.slice(1,3).map(t => `<span class="kc-tag" style="background:var(--surface2);color:var(--text2);">${t}</span>`).join('') || ''}
+    </div>
+    <div style="height:3px;background:var(--surface3);border-radius:3px;margin:4px 0 8px;">
+      <div style="height:100%;border-radius:3px;background:${accentColor};width:${card.column==='done'?100:card.column==='client-review'?80:card.column==='in-production'?55:card.column==='in-review'?25:10}%;"></div>
+    </div>
+    <div class="kc-footer">
+      <div class="kc-deadline ${isUrgent(card.deadline)?'urgent':''} ${isPast(card.deadline)?'urgent':''}">
+        ${isPast(card.deadline)?'⚠️ ':isUrgent(card.deadline)?'🔥 ':'📅 '}${formatDate(card.deadline)}
+      </div>
+      ${card.assignee ? `<div class="kc-assignee" style="background:${getAssigneeColor(card.assignee)};" title="${card.assignee}">${card.assignee.charAt(0)}</div>` : '<div></div>'}
+    </div>
+  `;
+  div.style.setProperty('--card-top-color', accentColor);
+  div.style.cssText += `border-top:2px solid ${accentColor}33;`;
+
+  // Click to view details
+  div.addEventListener('click', (e) => {
+    if (!div.classList.contains('dragging') && !isDragging) {
+      openCardDetail(card);
+    }
+  });
+
+  return div;
+}
+
+// ─── Drag & Drop (pointer events — works on touch + mouse) ───
+let isDragging = false;
+let dragCard = null;
+let dragGhost = null;
+let dragSrcCol = null;
+let dragCardId = null;
+let pointerOffX = 0;
+let pointerOffY = 0;
+
+function initDragDrop() {
+  document.querySelectorAll('.k-card').forEach(card => {
+    card.addEventListener('pointerdown', onPointerDown, { passive: false });
+  });
+}
+
+function onPointerDown(e) {
+  if (e.button && e.button !== 0) return;
+  dragCard = e.currentTarget;
+  const rect = dragCard.getBoundingClientRect();
+  pointerOffX = e.clientX - rect.left;
+  pointerOffY = e.clientY - rect.top;
+
+  // Long-press threshold for touch (50ms)
+  const startX = e.clientX, startY = e.clientY;
+
+  function startDrag() {
+    isDragging = true;
+    dragCardId = dragCard.dataset.id;
+    dragSrcCol = dragCard.closest('.cards-list')?.dataset.col;
+
+    // Ghost
+    dragGhost = dragCard.cloneNode(true);
+    dragGhost.className = 'k-card k-card-ghost';
+    dragGhost.style.width  = rect.width + 'px';
+    dragGhost.style.left   = (e.clientX - pointerOffX) + 'px';
+    dragGhost.style.top    = (e.clientY - pointerOffY) + 'px';
+    document.body.appendChild(dragGhost);
+
+    dragCard.classList.add('dragging');
+    document.addEventListener('pointermove', onPointerMove, { passive: false });
+    document.addEventListener('pointerup', onPointerUp);
+    document.addEventListener('pointercancel', onPointerUp);
+  }
+
+  const timer = setTimeout(startDrag, 120);
+
+  function cancelIfMoved(ev) {
+    if (Math.abs(ev.clientX - startX) > 8 || Math.abs(ev.clientY - startY) > 8) {
+      clearTimeout(timer);
+      document.removeEventListener('pointermove', cancelIfMoved);
+    }
+  }
+
+  document.addEventListener('pointermove', cancelIfMoved, { passive: true });
+
+  dragCard.addEventListener('pointerup', () => {
+    clearTimeout(timer);
+    document.removeEventListener('pointermove', cancelIfMoved);
+  }, { once: true });
+}
+
+function onPointerMove(e) {
+  if (!isDragging || !dragGhost) return;
+  e.preventDefault();
+
+  dragGhost.style.left = (e.clientX - pointerOffX) + 'px';
+  dragGhost.style.top  = (e.clientY - pointerOffY) + 'px';
+
+  // Highlight drop targets
+  document.querySelectorAll('.cards-list').forEach(list => list.classList.remove('drag-over'));
+
+  const els = document.elementsFromPoint(e.clientX, e.clientY);
+  const targetList = els.find(el => el.classList.contains('cards-list') && el !== dragCard.closest?.('.cards-list'));
+  if (targetList) targetList.classList.add('drag-over');
+}
+
+function onPointerUp(e) {
+  document.removeEventListener('pointermove', onPointerMove);
+  document.removeEventListener('pointerup', onPointerUp);
+  document.removeEventListener('pointercancel', onPointerUp);
+
+  if (!isDragging) { isDragging = false; return; }
+
+  document.querySelectorAll('.cards-list').forEach(list => list.classList.remove('drag-over'));
+
+  if (dragGhost) { dragGhost.remove(); dragGhost = null; }
+  if (dragCard)  { dragCard.classList.remove('dragging'); }
+
+  // Find drop target
+  const els = document.elementsFromPoint(e.clientX, e.clientY);
+  const targetList = els.find(el => el.classList.contains('cards-list'));
+
+  if (targetList) {
+    const newCol = targetList.dataset.col;
+    if (newCol && newCol !== dragSrcCol) {
+      moveCard(dragCardId, newCol);
+    }
+  }
+
+  setTimeout(() => { isDragging = false; }, 50);
+  dragCard = null;
+  dragCardId = null;
+  dragSrcCol = null;
+}
+
+function moveCard(cardId, newCol) {
+  const card = DB.cards.find(c => String(c.id) === String(cardId));
+  if (!card) return;
+
+  const oldCol = card.column;
+  card.column = newCol;
+
+  if (newCol === 'done') {
+    addActivity(`"${card.title}" marked as Done ✓`);
+  } else {
+    addActivity(`"${card.title}" moved to ${COLUMNS.find(c=>c.id===newCol)?.label || newCol}`);
+  }
+
+  saveData();
+  renderBoard();
+  updateBadge();
+  renderDashboard();
+  toast('Moved to ' + (COLUMNS.find(c=>c.id===newCol)?.label || newCol));
+}
+
+// ═══════════════════════════
+// CARD DETAIL
+// ═══════════════════════════
+function openCardDetail(card) {
+  const col = COLUMNS.find(c => c.id === card.column);
+  document.getElementById('card-modal-title').textContent = card.jobId + ' — ' + card.title;
+
+  document.getElementById('card-modal-body').innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+      <span class="pill ${PILL_MAP[card.column]}">${PILL_LABEL[card.column]}</span>
+      ${card.priority==='high'?'<span class="pill pill-urgent">🔴 High Priority</span>':''}
+      <span class="region-badge">${card.region||'—'}</span>
+    </div>
+    <div class="divider"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;font-size:13px;">
+      <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:3px;">Client</div><div style="font-weight:600;">${card.client}</div></div>
+      <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:3px;">Requester</div><div style="font-weight:600;">${card.requester||'—'}</div></div>
+      <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:3px;">Deadline</div><div style="font-weight:600;${isPast(card.deadline)?'color:var(--red)':''}">${formatDate(card.deadline)}</div></div>
+      <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:3px;">Assignee</div><div style="font-weight:600;">${card.assignee||'Unassigned'}</div></div>
+    </div>
+    ${card.brief ? `<div style="margin-bottom:14px;"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:5px;">Brief</div><div style="font-size:13px;color:var(--text2);line-height:1.7;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:12px;">${card.brief.replace(/\n/g,'<br>')}</div></div>` : ''}
+    ${card.ref ? `<div style="margin-bottom:14px;font-size:13px;"><span style="color:var(--text3);">Reference: </span><a href="${card.ref}" target="_blank" style="color:var(--gold);">${card.ref}</a></div>` : ''}
+    <div class="divider"></div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;">Move to Stage</div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;">
+      ${COLUMNS.filter(c=>c.id!==card.column).map(c=>`
+        <button class="btn btn-ghost btn-sm" onclick="moveCard('${card.id}','${c.id}');closeModal('card-modal');" style="border-color:${c.color}33;color:${c.color};">${c.label}</button>
+      `).join('')}
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-ghost btn-sm" onclick="archiveCard('${card.id}')">Archive</button>
+      <button class="btn btn-ghost btn-sm" style="color:var(--red);border-color:var(--red-soft);" onclick="deleteCard('${card.id}')">Delete</button>
+    </div>
+  `;
+
+  openModal('card-modal');
+}
+
+function archiveCard(id) {
+  const card = DB.cards.find(c => String(c.id) === String(id));
+  if (card) { card.column = 'done-archive'; saveData(); }
+  closeModal('card-modal');
+  renderBoard();
+  renderDashboard();
+  renderArchive();
+  toast('Moved to archive.');
+}
+
+function deleteCard(id) {
+  if (!confirm('Delete this request?')) return;
+  DB.cards = DB.cards.filter(c => String(c.id) !== String(id));
+  saveData();
+  closeModal('card-modal');
+  renderBoard();
+  renderDashboard();
+  toast('Request deleted.');
+}
+
+// ═══════════════════════════
+// DASHBOARD RENDER
+// ═══════════════════════════
+function renderDashboard() {
+  const active = DB.cards.filter(c => c.column !== 'done-archive');
+  const done   = active.filter(c => c.column === 'done');
+  const prod   = active.filter(c => c.column === 'in-production');
+  const urgent = active.filter(c => isUrgent(c.deadline) || isPast(c.deadline));
+
+  document.getElementById('stat-total').textContent = active.length;
+  document.getElementById('stat-urgent').textContent = urgent.length;
+  document.getElementById('stat-prod').textContent = prod.length;
+  document.getElementById('stat-done').textContent = done.length;
+
+  // Latest
+  const latest = active.slice(-5).reverse();
+  const latestEl = document.getElementById('dash-latest');
+  if (!latestEl) return;
+
+  if (latest.length === 0) {
+    latestEl.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">No requests yet</div><div class="empty-sub">Create your first creative request.</div></div>`;
+  } else {
+    latestEl.innerHTML = latest.map(c => {
+      const col = COLUMNS.find(col => col.id === c.column);
+      return `<div class="req-row" onclick="navigate('board')">
+        <div class="req-thumb" style="background:${col?.color||'var(--surface2)'}18;">${c.types?.[0]?.includes('Video')?'🎬':c.types?.[0]?.includes('Copy')?'✍️':c.types?.[0]?.includes('Pres')?'📊':'🎨'}</div>
+        <div class="req-info">
+          <div class="req-name">${c.title}</div>
+          <div class="req-meta">${c.client} · ${c.jobId} · Due ${formatDate(c.deadline)}</div>
+        </div>
+        <span class="pill ${PILL_MAP[c.column]||'pill-new'}">${PILL_LABEL[c.column]||'New'}</span>
+      </div>`;
+    }).join('');
+  }
+
+  // Activity
+  const actEl = document.getElementById('dash-activity');
+  if (actEl && DB.activity?.length) {
+    actEl.innerHTML = DB.activity.slice(-5).reverse().map((a,i) => `
+      <div class="act-item">
+        <div class="act-dot" style="background:${['var(--gold)','var(--violet)','var(--green)','var(--blue)','var(--orange)'][i%5]};"></div>
+        <div>
+          <div class="act-text">${a.text}</div>
+          <div class="act-time">${timeAgo(a.time)}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+// ═══════════════════════════
+// ARCHIVE RENDER
+// ═══════════════════════════
+function renderArchive() {
+  const archived = DB.cards.filter(c => c.column === 'done-archive' || c.column === 'done');
+  const tbody = document.getElementById('archive-body');
+  if (!tbody) return;
+  if (!archived.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text3);">No completed tasks.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = archived.map(c => `
+    <tr>
+      <td><span class="job-id">${c.jobId}</span></td>
+      <td><div style="font-weight:500;">${c.title}</div><div style="font-size:11px;color:var(--text3);">${c.client}</div></td>
+      <td>${c.types?.[0]||'—'}</td>
+      <td>${c.region||'—'}</td>
+      <td>${c.assignee||'—'}</td>
+      <td>${formatDate(c.deadline)}</td>
+      <td><span class="pill ${c.column==='done'?'pill-done':'pill-review'}">${c.column==='done'?'Done':'Archived'}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ═══════════════════════════
+// LEAVE RENDER
+// ═══════════════════════════
+const LEAVE_COLORS = ['#7B61FF','#C8A84B','#3D8EF0','#FF8C42','#2ECC71','#FF4757','#E91E8C'];
+
+function renderLeaves() {
+  const el = document.getElementById('leave-list');
+  if (!el) return;
+  if (!DB.leaves?.length) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">🌿</div><div class="empty-title">No leaves recorded</div><div class="empty-sub">Team members can log leave here.</div></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="leave-grid">${DB.leaves.map((l,i) => `
+    <div class="leave-card">
+      <div class="leave-avatar" style="background:${LEAVE_COLORS[i%LEAVE_COLORS.length]};">${l.name.charAt(0)}</div>
+      <div class="leave-info">
+        <div class="leave-name">${l.name}</div>
+        <div class="leave-dates">${l.start} → ${l.end}</div>
+        <span class="leave-type" style="background:${LEAVE_COLORS[i%LEAVE_COLORS.length]}18;color:${LEAVE_COLORS[i%LEAVE_COLORS.length]};">${l.type}</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="removeLeave(${i})" style="flex-shrink:0;font-size:16px;padding:4px 8px;">×</button>
+    </div>
+  `).join('')}</div>`;
+}
+
+function openLeaveModal() {
+  openModal('leave-modal');
+}
+
+function submitLeave() {
+  const name  = document.getElementById('leave-name').value;
+  const type  = document.getElementById('leave-type').value;
+  const start = document.getElementById('leave-start').value;
+  const end   = document.getElementById('leave-end').value;
+
+  if (!name || !start || !end) { toast('⚠️ Please fill all required fields.'); return; }
+
+  DB.leaves = DB.leaves || [];
+  DB.leaves.push({ name, type, start, end });
+  addActivity(`${name} set on ${type}`);
+  saveData();
+  closeModal('leave-modal');
+  renderLeaves();
+  toast('Leave recorded for ' + name);
+}
+
+function removeLeave(i) {
+  DB.leaves.splice(i, 1);
+  saveData();
+  renderLeaves();
+}
+
+// ═══════════════════════════
+// PLAYBOOKS
+// ═══════════════════════════
+function renderPlaybooks() {
+  const el = document.getElementById('playbooks-list');
+  if (!el) return;
+  if (!DB.playbooks?.length) {
+    el.innerHTML = `<div class="empty-state" style="padding:60px 20px;"><div class="empty-icon">◉</div><div class="empty-title">No playbooks yet</div><div class="empty-sub">Submit a request and generate your first AI playbook.</div><button class="btn btn-gold btn-sm" style="margin-top:12px;" onclick="openNewRequest()">Start Now</button></div>`;
+    return;
+  }
+  el.innerHTML = DB.playbooks.map((pb, i) => renderPlaybookCard(pb, i)).join('');
+}
+
+function renderPlaybookCard(pb, i) {
+  return `
+    <div class="pb-wrap" style="margin-bottom:20px;">
+      <div class="pb-hero">
+        <div class="pb-ai-label">AI Creative Playbook · ${pb.jobId}</div>
+        <div class="pb-project-title">${pb.title}</div>
+        <div class="pb-meta">
+          <span>🏢 ${pb.client}</span>
+          <span>📅 ${new Date(pb.createdAt).toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'})}</span>
+          <span class="pill pill-done" style="font-size:10px;">Ready</span>
+        </div>
+      </div>
+      <div class="pb-body">${pb.content}</div>
+    </div>
+  `;
+}
+
+async function generatePlaybook(card) {
+  const el = document.getElementById('playbooks-list');
+  if (!el) return;
+
+  el.innerHTML = `
+    <div class="pb-wrap">
+      <div class="pb-hero">
+        <div class="pb-ai-label">AI Creative Playbook · ${card.jobId}</div>
+        <div class="pb-project-title">${card.title}</div>
+        <div class="pb-meta"><span>🏢 ${card.client}</span><span>⏳ Generating…</span></div>
+      </div>
+      <div class="ai-load show">
+        <div class="ai-spinner">✦</div>
+        <div class="ai-load-title">Crafting your playbook…</div>
+        <div class="ai-load-sub">Analysing brief · Building strategy · Writing directives</div>
+        <div class="ai-progress"><div class="ai-progress-bar"></div></div>
+      </div>
+    </div>
+  `;
+
+  const prompt = `You are a senior creative director at Omnyzo, a premium creative agency. Generate a comprehensive creative playbook. Return ONLY a valid JSON object, no markdown, no code blocks:
+{
+  "executiveSummary": "2-3 sentence overview",
+  "creativeDirection": "detailed paragraph on visual and conceptual direction",
+  "pillars": [
+    {"icon":"emoji","name":"name","desc":"description"},
+    {"icon":"emoji","name":"name","desc":"description"},
+    {"icon":"emoji","name":"name","desc":"description"}
+  ],
+  "toneGuide": "paragraph on tone and messaging",
+  "visualGuidelines": "paragraph on colors, typography, visual language",
+  "timeline": [
+    {"phase":"Week 1","title":"phase name","desc":"what happens"},
+    {"phase":"Week 2","title":"phase name","desc":"what happens"},
+    {"phase":"Week 3","title":"phase name","desc":"what happens"},
+    {"phase":"Week 4","title":"phase name","desc":"what happens"}
+  ],
+  "deliverables": ["item1","item2","item3","item4","item5","item6"]
+}
+
+PROJECT BRIEF:
+Title: ${card.title}
+Client: ${card.client}
+Requester: ${card.requester}
+Region: ${card.region}
+Types: ${card.types?.join(', ')}
+Objectives: ${card.objectives?.join(', ')||'Not specified'}
+Priority: ${card.priority}
+Deadline: ${card.deadline}
+Brief: ${card.brief||'No detailed brief provided'}
+Remarks: ${card.remarks||'None'}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await res.json();
+    const text = (data.content||[]).map(c=>c.text||'').join('').replace(/```json?|```/g,'').trim();
+
+    let pb;
+    try { pb = JSON.parse(text); } catch(e) { pb = null; }
+
+    const content = pb ? buildPlaybookHTML(pb) : buildFallbackHTML(card);
+
+    const playbookEntry = {
+      id: Date.now(),
+      jobId: card.jobId,
+      title: card.title,
+      client: card.client,
+      createdAt: new Date().toISOString(),
+      content
+    };
+
+    DB.playbooks = DB.playbooks || [];
+    DB.playbooks.unshift(playbookEntry);
+    addActivity(`AI Playbook generated for "${card.title}"`);
+    saveData();
+
+    renderPlaybooks();
+    toast('✦ Playbook ready!');
+
+  } catch(err) {
+    const content = buildFallbackHTML(card);
+    const playbookEntry = { id: Date.now(), jobId: card.jobId, title: card.title, client: card.client, createdAt: new Date().toISOString(), content };
+    DB.playbooks = DB.playbooks || [];
+    DB.playbooks.unshift(playbookEntry);
+    saveData();
+    renderPlaybooks();
+    toast('Playbook generated (offline mode).');
+  }
+}
+
+function buildPlaybookHTML(pb) {
+  const pillarsHTML = (pb.pillars||[]).map(p=>`
+    <div class="pb-pillar">
+      <span class="pb-pillar-icon">${p.icon||'◈'}</span>
+      <div class="pb-pillar-name">${p.name}</div>
+      <div class="pb-pillar-desc">${p.desc}</div>
+    </div>`).join('');
+
+  const timelineHTML = (pb.timeline||[]).map(t=>`
+    <div class="pb-phase">
+      <div class="pb-phase-label">${t.phase}</div>
+      <div>
+        <div class="pb-phase-title">${t.title}</div>
+        <div class="pb-phase-desc">${t.desc}</div>
+      </div>
+    </div>`).join('');
+
+  const delsHTML = (pb.deliverables||[]).map(d=>`<div class="pb-del">${d}</div>`).join('');
+
+  return `
+    <div class="pb-section"><div class="pb-section-label">01 — Executive Summary</div><p class="pb-text">${pb.executiveSummary||''}</p></div>
+    <div class="pb-section"><div class="pb-section-label">02 — Creative Direction</div><p class="pb-text">${pb.creativeDirection||''}</p></div>
+    <div class="pb-section"><div class="pb-section-label">03 — Content Pillars</div><div class="pb-pillars">${pillarsHTML}</div></div>
+    <div class="pb-section"><div class="pb-section-label">04 — Tone & Voice</div><p class="pb-text">${pb.toneGuide||''}</p></div>
+    <div class="pb-section"><div class="pb-section-label">05 — Visual Guidelines</div><p class="pb-text">${pb.visualGuidelines||''}</p></div>
+    <div class="pb-section"><div class="pb-section-label">06 — Timeline</div><div class="pb-timeline">${timelineHTML}</div></div>
+    <div class="pb-section"><div class="pb-section-label">07 — Deliverables</div><div class="pb-deliverables">${delsHTML}</div></div>
+  `;
+}
+
+function buildFallbackHTML(card) {
+  return `
+    <div class="pb-section"><div class="pb-section-label">01 — Creative Direction</div><p class="pb-text">A bold, purpose-driven creative approach for ${card.client}'s ${card.types?.[0]||'creative'} project. The visual language will align with the ${card.region} market while maintaining a globally relevant aesthetic.</p></div>
+    <div class="pb-section"><div class="pb-section-label">02 — Content Pillars</div><div class="pb-pillars">
+      <div class="pb-pillar"><span class="pb-pillar-icon">🎯</span><div class="pb-pillar-name">Brand Authority</div><div class="pb-pillar-desc">Establish credibility and expertise in the market.</div></div>
+      <div class="pb-pillar"><span class="pb-pillar-icon">💬</span><div class="pb-pillar-name">Audience Connect</div><div class="pb-pillar-desc">Create authentic moments that resonate deeply.</div></div>
+      <div class="pb-pillar"><span class="pb-pillar-icon">⚡</span><div class="pb-pillar-name">Conversion Drive</div><div class="pb-pillar-desc">Every touchpoint drives meaningful action.</div></div>
+    </div></div>
+    <div class="pb-section"><div class="pb-section-label">03 — Timeline</div><div class="pb-timeline">
+      <div class="pb-phase"><div class="pb-phase-label">Week 1</div><div><div class="pb-phase-title">Discovery & Strategy</div><div class="pb-phase-desc">Align on brief, research, finalise creative direction.</div></div></div>
+      <div class="pb-phase"><div class="pb-phase-label">Week 2</div><div><div class="pb-phase-title">Concept Development</div><div class="pb-phase-desc">Moodboards, initial concepts, stakeholder feedback.</div></div></div>
+      <div class="pb-phase"><div class="pb-phase-label">Week 3</div><div><div class="pb-phase-title">Production</div><div class="pb-phase-desc">Execute approved concepts, produce all assets.</div></div></div>
+      <div class="pb-phase"><div class="pb-phase-label">Week 4</div><div><div class="pb-phase-title">Review & Launch</div><div class="pb-phase-desc">Final review, revisions, deployment.</div></div></div>
+    </div></div>
+    <div class="pb-section"><div class="pb-section-label">04 — Deliverables</div><div class="pb-deliverables">
+      <div class="pb-del">Creative Brief Document</div>
+      <div class="pb-del">Moodboard (3 directions)</div>
+      <div class="pb-del">Creative Assets Set</div>
+      <div class="pb-del">Content Templates</div>
+      <div class="pb-del">Style Guide</div>
+      <div class="pb-del">Launch-ready Files</div>
+    </div></div>
+  `;
+}
+
+// ═══════════════════════════
+// UTILITY
+// ═══════════════════════════
+function updateBadge() {
+  const count = DB.cards.filter(c => c.column !== 'done-archive').length;
+  const badge = document.getElementById('badge-board');
+  if (badge) badge.textContent = count;
+}
+
+function addActivity(text) {
+  DB.activity = DB.activity || [];
+  DB.activity.push({ text, time: new Date().toISOString() });
+  if (DB.activity.length > 20) DB.activity = DB.activity.slice(-20);
+}
+
+function timeAgo(iso) {
+  const diff = Date.now() - new Date(iso);
+  const m = Math.floor(diff / 60000);
+  if (m < 1) return 'Just now';
+  if (m < 60) return m + 'm ago';
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + 'h ago';
+  return Math.floor(h/24) + 'd ago';
+}
+
+function toast(msg, duration = 3500) {
+  const wrap = document.getElementById('toast-wrap');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span>${msg}</span>`;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.style.animation = 'none';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(10px)';
+    el.style.transition = 'all 0.3s';
+    setTimeout(() => el.remove(), 350);
+  }, duration);
+}
+
+// ═══════════════════════════
+// INIT
+// ═══════════════════════════
+setGreeting();
+renderDashboard();
+renderBoard();
+updateBadge();
+
+// Set today as min date
+const today = new Date().toISOString().split('T')[0];
+document.querySelectorAll('input[type="date"]').forEach(d => d.min = today);
+</script>
+</body>
+</html>
